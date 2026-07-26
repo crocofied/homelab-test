@@ -8,13 +8,15 @@ spec:
   source:
     repoURL: https://metallb.github.io/metallb
     chart: metallb
-    targetRevision: 0.16.0                       
+    targetRevision: 0.15.2
     helm:
       valuesObject:
         speaker:
-          ignoreExcludeLB: true   
- # ← KRITISCH bei reinen Control-Plane-Clustern, s.u.  destination:
+          ignoreExcludeLB: true
+  destination:                                  # ← DIESER Block fehlt/verrutscht bei dir
     server: https://kubernetes.default.svc
     namespace: metallb-system
   syncPolicy:
-    automated: { prune: true, selfHeal: true }
+    automated:
+      prune: true
+      selfHeal: true
