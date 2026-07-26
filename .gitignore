@@ -1,0 +1,10 @@
+# Zugangsdaten & Schlüssel – NIEMALS committen
+talosconfig
+kubeconfig
+*.key
+*.pem
+secrets/
+
+# Talos-Vollconfigs enthalten die Cluster-CA-Schlüssel!
+controlplane.yaml
+worker.yaml
